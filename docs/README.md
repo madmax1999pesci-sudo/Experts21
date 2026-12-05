@@ -9,7 +9,7 @@ decisions._
 
 ## Topics
 
-The expert agent team built on this research is listed in [expert-roster.md](expert-roster.md).
+The expert agent team built on this research is listed in [expert-roster.md](expert-roster.md). To use it, see [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md).
 
 | # | File | What's inside | Owning agent |
 |---|---|---|---|

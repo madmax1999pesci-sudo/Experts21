@@ -38,6 +38,8 @@ Sourced/Estimate/Assumption), plus 1–3 domain skills. See `docs/expert-roster.
 
 ## How to use it
 
+Example prompts and a quick guide: [`docs/how-to-talk-to-your-experts.md`](docs/how-to-talk-to-your-experts.md).
+
 **Ask the whole team (recommended for anything multi-domain):**
 ```
 /ask-the-team Should we open in Brickell or Coral Gables, and what would year one look like?
