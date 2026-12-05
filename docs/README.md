@@ -9,17 +9,19 @@ decisions._
 
 ## Topics
 
-| # | File | What's inside | Main agent to own it |
+The expert agent team built on this research is listed in [expert-roster.md](expert-roster.md).
+
+| # | File | What's inside | Owning agent |
 |---|---|---|---|
-| 01 | [Market overview](01-market.md) | Demographics, tourism, NCA demand trends, local market dynamics, seasonality | Market analyst |
-| 02 | [Target customers](02-target-customers.md) | Customer segments, the cafecito price anchor, behaviors, positioning hypothesis | Customer / brand strategist |
-| 03 | [Competitors](03-competitors.md) | Local roasters, international entrants, chains, ventanitas, gaps | Competitive analyst |
-| 04 | [Startup costs](04-startup-costs.md) | National benchmarks, Miami rents, sample budget (lean / mid / high), financing | Finance |
-| 05 | [Operating costs](05-operating-costs.md) | KPI benchmarks, wage, tax and coffee price inputs, monthly P&L, break-even | Finance / operations |
-| 06 | [Permits and licenses](06-permits-licenses.md) | State, county and city checklist (DBPR/FDACS, CU, BTR, DERM, etc.), timeline | Legal / compliance |
-| 07 | [Staffing](07-staffing.md) | Wage law, labor market, org chart, labor cost, retention | HR / operations |
-| 08 | [Marketing](08-marketing.md) | Positioning pillars, pre-opening plan, channels, events, KPIs | Marketing |
-| 09 | [Risks](09-risks.md) | Ranked risk register with evidence, mitigations, early warning signs | Risk / strategy |
+| 01 | [Market overview](01-market.md) | Demographics, tourism, NCA demand trends, local market dynamics, seasonality | `market-analyst` |
+| 02 | [Target customers](02-target-customers.md) | Customer segments, the cafecito price anchor, behaviors, positioning hypothesis | `customer-insights-researcher`, `brand-strategist` |
+| 03 | [Competitors](03-competitors.md) | Local roasters, international entrants, chains, ventanitas, gaps | `competitive-intelligence-analyst` |
+| 04 | [Startup costs](04-startup-costs.md) | National benchmarks, Miami rents, sample budget (lean / mid / high), financing | `funding-advisor`, `financial-modeler` |
+| 05 | [Operating costs](05-operating-costs.md) | KPI benchmarks, wage, tax and coffee price inputs, monthly P&L, break-even | `financial-modeler`, `operations-manager` |
+| 06 | [Permits and licenses](06-permits-licenses.md) | State, county and city checklist (DBPR/FDACS, CU, BTR, DERM, etc.), timeline | `permits-licensing-specialist` |
+| 07 | [Staffing](07-staffing.md) | Wage law, labor market, org chart, labor cost, retention | `staffing-hr-manager` |
+| 08 | [Marketing](08-marketing.md) | Positioning pillars, pre-opening plan, channels, events, KPIs | `marketing-strategist` |
+| 09 | [Risks](09-risks.md) | Ranked risk register with evidence, mitigations, early warning signs | `risk-analyst` |
 
 ## Key takeaways
 

@@ -1,1 +1,15 @@
 # Experts21
+
+A team of Claude Code expert agents for planning, opening and running an independent
+**specialty coffee shop in Miami, Florida**.
+
+- **Start here:** [`CLAUDE.md`](CLAUDE.md) explains how the team works and how to use it.
+- **Team roster:** [`docs/expert-roster.md`](docs/expert-roster.md) lists 28 agents and 43 skills.
+- **Research knowledge base:** [`docs/README.md`](docs/README.md)
+- **Agents:** `.claude/agents/` · **Skills:** `.claude/skills/`
+
+Quick start in Claude Code:
+
+```
+/ask-the-team What would it take to open in Coral Gables by next fall?
+```
