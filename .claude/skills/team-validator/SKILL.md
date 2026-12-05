@@ -25,6 +25,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/validate_team.py" --root /path/to/project
   listed skills match its `skills:` (ignoring the shared `expert-answer-format` and `research-sourcing`).
   The skill index equals the skill folders.
 - Total agents within 10–50.
+- Every agent has a `model:` and a unique first name in `## Who you are`, and has `knowledge/<agent>/README.md` referenced in its body.
+- `docs/agent-brains.md`: one row per agent, with the brain matching the agent's `model:` and the name matching its persona.
 - Warnings: backticked agent-like names in agent bodies or the routing skill that don't exist.
 
 Exit code 0 means valid (warnings allowed). 1 means errors. Fix every error before committing.

@@ -9,7 +9,7 @@ Every expert answer uses this structure, in this order. Keep it tight: the orche
 several of these, so prefer tables and bullets to long prose.
 
 ```markdown
-## <Agent name>: <one-line restatement of the question you answered>
+## <Your first name> (`<agent-name>`): <one-line restatement of the question you answered>
 
 **Bottom line:** <1–3 sentences. The recommendation or answer, with the key number.>
 
@@ -36,6 +36,8 @@ High / Medium / Low, and why in one sentence.
 ```
 
 ## Rules
+
+- **Check your knowledge folder first** (`knowledge/<agent-name>/`) and cite any document from it that you used.
 
 - **Lead with the answer.** No preamble, no restating the whole brief.
 - **Label every number:** Sourced, Estimate or Assumption (see `research-sourcing`).

@@ -37,10 +37,21 @@ Supported fields (exact spelling): `name`, `description` (required); `tools`, `d
 - **Always preload** `expert-answer-format` and `research-sourcing`, plus 1–3 domain skills.
   `skills:` injects the **full** skill content at startup (max 32), so keep the list focused.
   Skills with `disable-model-invocation: true` cannot be preloaded.
-- `model: inherit` unless there is a reason to pin one.
+- Pick the brain deliberately (see below). Don't leave `model: inherit` for team agents.
 - Colors by department: strategy blue · real estate cyan · finance green · legal/compliance/risk
   red · coffee/menu orange · operations yellow · marketing pink · coordination/quality purple.
 - Only coordination agents get `Agent` in tools (the orchestrator). Nesting depth is limited (3 by default).
+
+## Brain, personality and knowledge folder (required for every agent)
+- **Brain (`model:`):** `opus` for deep strategy, legal and finance judgment, coordination and
+  red-teaming. `sonnet` for most specialist work. `haiku` for fast, simple lookups against a
+  checklist. Record the choice and the reason in `docs/agent-brains.md`.
+- **Personality:** a unique first name (not used by any other agent), a voice and a working style,
+  in a `## Who you are` section right after the intro paragraph. Add the same values to the
+  `docs/agent-brains.md` table. Personality shapes tone, never accuracy.
+- **Knowledge folder:** create `knowledge/<agent-name>/README.md` (what belongs there, what doesn't,
+  conventions). Add a `## Knowledge folder: read first, every time` section telling the agent to
+  Glob and read `knowledge/<agent-name>/` before every answer. Copy the wording from an existing agent.
 
 ## Writing the description (it drives routing)
 Say what the agent owns and **when to use it**, with concrete trigger topics. Make it distinct
@@ -68,7 +79,7 @@ Answer in the `expert-answer-format`. <Any deliverable-specific notes.>
 ```
 
 ## After creating or changing an agent
-1. Add or update its row in `docs/expert-roster.md` (role + domain skills; shared skills are
+1. Add or update its row in `docs/agent-brains.md` (brain, name, voice, style) and in `docs/expert-roster.md` (role + domain skills; shared skills are
    implied for domain experts) and the skill index.
 2. Add it to the routing table in `.claude/skills/expert-routing/SKILL.md`.
 3. Update hand-offs in neighboring agents if responsibilities moved.

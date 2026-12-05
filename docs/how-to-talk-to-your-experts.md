@@ -137,7 +137,18 @@ or the roster in [expert-roster.md](expert-roster.md). If a single expert's answ
 
 ---
 
-## 4. Use a skill or calculator yourself
+## 4. Give an expert new information
+
+Each agent reads its own folder, `knowledge/<agent-name>/`, before every answer. Drop in what
+it should know, such as a landlord's LOI for Gloria (`commercial-real-estate-advisor`), roaster
+price lists for Luz (`coffee-sourcing-specialist`) or survey results for Camila
+(`customer-insights-researcher`). Each folder's `README.md` says what belongs there. Never
+store secrets.
+
+Agents sign their answers with their first names. See [agent-brains.md](agent-brains.md) for
+who is who and which model each one runs on.
+
+## 5. Use a skill or calculator yourself
 
 Skills can be called directly as slash commands:
 ```
@@ -156,7 +167,7 @@ python3 .claude/skills/menu-costing/scripts/drink_cost.py --all --target 0.25
 
 ---
 
-## 5. Change the team
+## 6. Change the team
 
 ```
 Use the team-architect to add a "sustainability-advisor" agent for packaging, waste and

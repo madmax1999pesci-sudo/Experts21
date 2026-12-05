@@ -9,7 +9,10 @@ The validator (`python3 .claude/skills/team-validator/scripts/validate_team.py`)
 file, the agent files and the skill folders stay in sync. Run it after any change.
 
 **Mission:** help plan, open and run an independent specialty coffee shop in Miami, Florida.
-**Shared knowledge base:** the research in [`docs/`](README.md).
+**Shared knowledge base:** the research in [`docs/`](README.md). Each agent also has a private
+folder at `knowledge/<agent>/`, read before every answer.
+**Brains and personalities:** see [agent-brains.md](agent-brains.md) for each agent's model,
+first name, voice and working style.
 
 Every domain expert also preloads two shared skills: `expert-answer-format` and `research-sourcing`.
 They are not repeated in the table below.

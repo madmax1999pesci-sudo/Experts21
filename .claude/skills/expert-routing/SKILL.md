@@ -57,6 +57,11 @@ Other experts working on this: <names + their sub-questions, so you can hand off
 Deliver: your answer in expert-answer-format. Keep it under ~600 words unless a deliverable is requested.
 ```
 
+## Dispatch rules
+- **Don't pass a `model` parameter** in Agent calls. Each agent's file sets its brain (see `docs/agent-brains.md`).
+- Put relevant owner decisions from `knowledge/orchestrator/` into the Context line of each brief.
+- Experts read their own `knowledge/<agent>/` folders. You don't need to paste those in.
+
 ## Dependencies (run in order when needed)
 - `site-selection-analyst` → `commercial-real-estate-advisor` → `financial-modeler` (rent feeds the P&L).
 - `beverage-developer` / `food-menu-developer` → `financial-modeler` (menu prices and COGS feed the model).

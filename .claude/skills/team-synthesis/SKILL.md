@@ -55,7 +55,7 @@ supports each point only where it helps credibility, e.g. "(financial-modeler)".
 
 <details><summary>Experts consulted</summary>
 
-- `agent-name`: one-line summary of their contribution
+- Nadia (`financial-modeler`): one-line summary of their contribution
 </details>
 
 Sources: <merged, de-duplicated list>

@@ -229,6 +229,56 @@ def main(argv=None):
             for x in sorted(set(skills) - r_index):
                 errors.append(f"skill '{x}' missing from the roster's skill index")
 
+    # ---- brains, personas and knowledge folders
+    MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
+    persona = {}
+    for k, v in agents.items():
+        m = v["fm"].get("model")
+        if not m:
+            errors.append(f"agent '{k}': missing model (pick a brain, see docs/agent-brains.md)")
+        elif m not in MODELS and not str(m).startswith("claude-"):
+            errors.append(f"agent '{k}': unknown model '{m}'")
+        pm = re.search(r"Your name is \*\*(.+?)\*\*", v["body"])
+        if not pm:
+            errors.append(f"agent '{k}': no persona ('## Who you are' with 'Your name is **Name**')")
+        else:
+            persona[k] = pm.group(1)
+        kreadme = os.path.join(root, "knowledge", k, "README.md")
+        if not os.path.isfile(kreadme):
+            errors.append(f"agent '{k}': missing knowledge/{k}/README.md")
+        if f"knowledge/{k}/" not in v["body"]:
+            errors.append(f"agent '{k}': body does not tell it to read knowledge/{k}/")
+    seen = {}
+    for k, nm in persona.items():
+        if nm in seen:
+            errors.append(f"agents '{seen[nm]}' and '{k}' share the first name '{nm}'")
+        seen[nm] = k
+    kroot = os.path.join(root, "knowledge")
+    if os.path.isdir(kroot):
+        for d in sorted(os.listdir(kroot)):
+            if os.path.isdir(os.path.join(kroot, d)) and d not in agents:
+                warnings.append(f"knowledge/{d}/ has no matching agent")
+    brains = os.path.join(root, "docs", "agent-brains.md")
+    if not os.path.isfile(brains):
+        errors.append("docs/agent-brains.md missing")
+    else:
+        rows = {}
+        for line in open(brains, encoding="utf-8"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            mm = re.match(r"^`([a-z0-9-]+)`$", cells[0]) if line.startswith("|") else None
+            if mm and len(cells) >= 3:
+                rows[mm.group(1)] = (cells[1], cells[2].strip("* "))
+        for x in sorted(set(agents) - set(rows)):
+            errors.append(f"agent '{x}' missing from docs/agent-brains.md")
+        for x in sorted(set(rows) - set(agents)):
+            errors.append(f"docs/agent-brains.md lists unknown agent '{x}'")
+        for x in sorted(set(rows) & set(agents)):
+            nm, brain = rows[x]
+            if brain != agents[x]["fm"].get("model"):
+                errors.append(f"'{x}': brains table says {brain}, agent file says {agents[x]['fm'].get('model')}")
+            if x in persona and nm != persona[x]:
+                errors.append(f"'{x}': brains table name '{nm}' != persona name '{persona[x]}'")
+
     # ---- dangling agent references (warnings)
     known = set(agents) | set(skills)
     texts = [(f"agent '{k}'", v["body"]) for k, v in agents.items()]
